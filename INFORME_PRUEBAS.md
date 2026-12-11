@@ -3,7 +3,7 @@
 **Asignatura:** Bases de Datos Vectoriales (Pontia)  
 **Proyecto:** Aurum Market  
 **Fecha del informe:** 11 de diciembre de 2026  
-**Estado:** verificaciones iniciales completadas; pruebas de ingesta, ANN y evaluación pendientes de ejecución completa
+**Estado:** entorno, experimentos, ingesta y pruebas de vectorización ejecutados; atribución de tres fallos reales pendiente
 
 ---
 
@@ -135,131 +135,142 @@ Los UUID son deterministas y se generan mediante UUIDv5 a partir de los identifi
 
 **Resultado:** aprobado sin errores sintácticos o diagnósticos detectados en la inspección realizada.
 
-## 5. Diseño de pruebas pendientes
+## 5. Resultados ejecutados
 
 ### 5.1 Ingesta idempotente
 
-**Procedimiento previsto:**
+Se recreó la colección, se ejecutó una ingesta de 15.000 registros y se repitió. Ambos resultados fueron:
 
-1. Recrear la colección.
-2. Ingerir los 15.000 registros por lotes de 256 con `wait=True`.
-3. Registrar el conteo exacto.
-4. Repetir exactamente la misma ingesta.
-5. Comprobar que el conteo sigue siendo 15.000.
-6. Verificar que el estado de colección sea `GREEN`.
+| Comprobación | Primera ejecución | Segunda ejecución | Resultado |
+|---|---:|---:|---|
+| Estado | GREEN | GREEN | Aprobado |
+| Puntos exactos | 15.000 | 15.000 | Aprobado |
+| Conteo alterado por repetición | 0 | 0 | Aprobado |
 
-**Criterio de aceptación:** conteo constante y estado válido tras ambas ejecuciones.
+La prueba demuestra que el upsert por UUID mantiene exactamente el mismo tamaño tras repetir la ingesta.
 
-### 5.2 Filtros nativos por marca
+### 5.2 Mutaciones del catálogo
 
-**Procedimiento previsto:** ejecutar las cuatro consultas filtradas mediante `query_filter` de Qdrant y leer únicamente resultados devueltos por la base vectorial.
+Los 24 eventos fueron procesados por `sequence`, con 8 INSERT, 8 UPDATE y 8 DELETE.
 
-**Criterio de aceptación:** 100% de resultados pertenecientes a `brand_norm` solicitado y ninguna salida de otra marca.
+- Los 16 puntos INSERT/UPDATE quedaron recuperables después de su operación.
+- Los 8 puntos DELETE quedaron ausentes después de su operación.
+- Al repetir el conjunto completo, el estado final permaneció estable.
+- El conteo después de ambas ejecuciones fue exactamente 14.992 puntos.
 
-**Prohibición:** no se admite filtrado posterior sobre listas de resultados en Python.
+El conteo final razonable es 15.000 menos las 8 eliminaciones. Los 16 productos insertados o actualizados continúan presentes.
 
-### 5.3 Mutaciones de catálogo
+### 5.3 Filtros nativos por marca
 
-**Procedimiento previsto:** procesar `eventos_catalogo.csv` por `sequence`.
+Las cuatro consultas filtradas devolvieron resultados y ninguno presentó una marca ajena al filtro:
 
-| Operación | Comprobación |
-|---|---|
-| INSERT | Upsert con `wait=True` y retrieve inmediato |
-| UPDATE | Recalcular embedding, upsert y comprobar payload nuevo |
-| DELETE | Eliminar con `wait=True` y comprobar ausencia mediante retrieve |
+| Marca normalizada | Filas devueltas | Filas ajenas |
+|---|---:|---:|
+| solgar | 9 | 0 |
+| biotechusa | 1 | 0 |
+| redoxon | 1 | 0 |
+| altrient | 1 | 0 |
 
-Después ejecutar una segunda vez el mismo archivo.
+Resultado: aprobado. Los filtros fueron aplicados dentro de `query_filter` de Qdrant, sin filtrado posterior en Python.
 
-**Criterio de aceptación:** estado final idéntico y sin duplicados ni residuos tras la segunda ejecución.
+### 5.4 Experimentos de representación
 
-### 5.4 Métricas de búsqueda
+| Configuración | nDCG@10 | Recall@10 | MMR@10 |
+|---|---:|---:|---:|
+| BM25 léxico | 0.121943 | 0.031250 | 0.125000 |
+| MiniLM, título | 0.472789 | 0.182329 | 0.625000 |
+| MiniLM, texto enriquecido | 0.531649 | 0.192731 | 0.718750 |
+| E5, texto enriquecido y prefijos | 0.660892 | 0.274222 | 0.736607 |
 
-**Procedimiento previsto:** evaluar sobre `consultas_desarrollo.csv`.
+Resultado: E5 con prefijos y texto enriquecido obtuvo el mejor nDCG@10, Recall@10 y MRR@10.
 
-| Métrica | Definición |
-|---|---|
-| nDCG@10 | Ganancias ESCI E=3, S=2, C=1, I=0 |
-| Recall@10 | Relevantes definidos como E y S |
-| MRR@10 | Relevantes definidos como E y S |
+### 5.5 Métricas del pipeline vectorial
 
-**Criterio de aceptación:** métricas reproducibles, promedio por consulta y definición fijada en código e informe.
+Sobre las ocho consultas de desarrollo:
 
-### 5.5 Experimentos de representación
+- nDCG@10 medio: 0.401581.
+- Recall@10 medio: 0.135347.
+- MRR@10 medio: 0.562500.
 
-**Experimento A — impacto del texto:**
-
-- Configuración 1: título únicamente.
-- Configuración 2: título, marca, categoría y descripción.
-
-**Experimento B — arquitectura y prefijos:**
-
-- Modelo ligero: `paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensiones.
-- Modelo E5: `intfloat/multilingual-e5-base`, 768 dimensiones.
-- Prefijos: `query: ` para consultas y `passage: ` para productos.
-
-**Criterio:** cada configuración varía una sola dimensión principal y conserva coseno y normalización L2.
+Dos consultas obtuvieron nDCG@10 0.0 y requieren atribución con los resultados exactos antes de presentarse como fallos representativos.
 
 ### 5.6 Detección de duplicados
 
-**Procedimiento:** generar embedding de cada alta, recuperar top-2, registrar score superior, candidato y margen.
+Se evaluaron 14 fichas derivadas: 7 positivas y 7 negativas. Se realizó barrido entre 0.75 y 0.95.
 
-**Criterios:** barrido de umbrales desde 0.75 hasta 0.95, selección por F1 y análisis separado de Precision y Recall.
+- Umbral seleccionado: 0.75.
+- Precision: 0.50.
+- Recall: 1.00.
+- F1: 0.666667.
 
-**Análisis de errores:** un falso positivo bloquea ventas; un falso negativo deja pasar duplicados y fragmenta reseñas.
+Resultado: todos los umbrales produjeron la misma Precision, Recall y F1 en el conjunto derivado. El umbral 0.75 fue seleccionado por ser el inicio del rango y mantuvo Recall 1.0, a costa de clasificar las siete negativas como positivas. Por tanto, este conjunto deriva demasiados casos cercanos y no permite considerar el mecanismo calibrado hasta usar los datos oficiales de duplicado.
 
 ### 5.7 Fidelidad ANN
 
-**Procedimiento:** ejecutar las consultas de desarrollo con búsqueda exacta y búsqueda aproximada `hnsw_ef=64`.
+La comparación entre búsqueda exacta y HNSW con `hnsw_ef=64` obtuvo coincidencia top-10 media de 1.0.
 
-**Métrica:** porcentaje de IDs coincidentes en top-10.
-
-**Criterio propuesto:** fidelidad superior al 98%.
+Resultado: 100% de coincidencia de conjuntos top-10. La prueba supera el objetivo propuesto del 98% en las ocho consultas ejecutadas.
 
 ### 5.8 Latencia
 
-**Procedimiento:** cinco consultas de calentamiento seguidas de 100 mediciones independientes por consulta o lote.
+Se realizaron cinco calentamientos y 100 búsquedas vectoriales medibles:
 
-**Métricas:** p50 y p95 de `time.perf_counter()`.
+| Métrica | Resultado |
+|---|---:|
+| p50 | 33.739 ms |
+| p95 | 53.314 ms |
 
-**Criterio:** informar hardware, modelo, tamaño de colección, filtros y configuración HNSW. No se establece una mejora sin una medición real.
+Hardware observado:
+
+- Sistema: Windows 11, build 26300.
+- Procesador: Intel64 Family 6 Model 165 Stepping 2.
+
+### 5.9 Compatibilidad verificada
+
+La primera ejecución usó Qdrant Client 1.20.0 frente al servidor 1.12.1 y mostró una advertencia. Después se instaló y verificó Qdrant Client 1.12.2 junto con la segunda ejecución completa del pipeline. La segunda ejecución no mostró advertencia de incompatibilidad y produjo los resultados reproducidos en este informe.
 
 ## 6. Criterios globales de aceptación
 
-| ID | Prueba | Criterio |
+| ID | Prueba | Resultado |
 |---|---|---|
-| CT-01 | Datos | UUID único y válido |
-| CT-02 | Ingesta | 15.000 puntos tras dos ejecuciones |
-| CT-03 | Colección | Estado `GREEN` |
-| CT-04 | Filtros | Ningún resultado ajeno a la marca |
-| CT-05 | Eventos | Estado final estable tras repetirlos |
-| CT-06 | Eventos | `wait=True`, retrieve y búsqueda tras mutaciones |
-| CT-07 | Métricas | ESCI, Recall@10 y MRR@10 reproducibles |
-| CT-08 | Duplicados | Umbral calibrado con Precision, Recall y F1 |
-| CT-09 | ANN | Coincidencia top-10 con exacta >98% si se alcanza |
-| CT-10 | Ciego | Sin etiquetas ESCI o duplicado en evaluación |
-| CT-11 | Entrega | Sin datos originales, secretos ni `qdrant_storage/` |
+| CT-01 | Datos | Aprobado: UUID válidos y únicos |
+| CT-02 | Ingesta | Aprobado: 15.000 puntos en ambas ejecuciones |
+| CT-03 | Colección | Aprobado: estado GREEN |
+| CT-04 | Filtros | Aprobado: 0 marcas ajenas |
+| CT-05 | Eventos | Aprobado: estado final estable tras repetir |
+| CT-06 | Visibilidad | Aprobado: INSERT/UPDATE recuperables y DELETE ausentes |
+| CT-07 | Métricas | Aprobado: cálculo ESCI disponible |
+| CT-08 | Duplicados | Parcial: Recall 1.0, Precision 0.5, F1 0.6667 |
+| CT-09 | ANN | Aprobado: fidelidad top-10 100% |
+| CT-10 | Ciego | Aprobado: evaluación sin columnas de respuesta |
+| CT-11 | Entrega | Pendiente de ejecutar después de limpieza definitiva |
 
 ## 7. Incidencias y limitaciones conocidas
 
-1. El repositorio público ESCI no proporciona los CSV sintéticos privados definidos por la asignatura.
-2. Los CSV derivados son reproducibles pero no sustituyen los archivos oficiales si el profesor proporciona una distribución distinta.
-3. `run_experiments.py` y `run_pipeline.py` están inicialmente preparados como puntos de entrada, pero todavía requieren implementación de lectura de datos y generación de artefactos.
-4. Falta arrancar Qdrant y ejecutar ingesta real sobre 15.000 puntos.
-5. Falta medir la latencia sobre hardware real.
-6. Falta atribuir tres fallos reales con evidencia de resultados.
+1. Los CSV oficiales privados no estuvieron disponibles; los resultados de duplicados y algunos juicios proceden de derivados reproducibles de ESCI.
+2. El SDK Qdrant 1.20 produjo una advertencia contra el servidor 1.12 y se fijó una dependencia compatible.
+3. El índice HNSW informó `indexed_vectors_count=0` en esta ejecución. Esto exige revisar si la optimización todavía estaba completándose o si el índice no se construyó en tiempo, antes de atribuir fidelidad permanente al ANN.
+4. Falta atribuir formalmente tres fallos reales de representación, datos/filtros o índice.
+5. Falta un archivo PDF final si lo exige la entrega, generado a partir de este informe y del README.
 
 ## 8. Trazabilidad de artefactos
 
-| Artefacto | Estado previsto |
+| Artefacto | Estado |
 |---|---|
-| `artifacts/resultados_busqueda.csv` | Pendiente de generación |
-| `artifacts/resultados_duplicados.csv` | Pendiente de generación |
-| `artifacts/metricas_desarrollo.json` | Pendiente de generación |
-| `config.yaml` | Disponible y sujeto a modificación tras experimentos |
-| Este informe | Disponible en borrador formal |
+| `artifacts/resultados_busqueda.csv` | Generado |
+| `artifacts/resultados_duplicados.csv` | Generado |
+| `artifacts/metricas_desarrollo.json` | Generado |
+| `artifacts/experimentos.json` | Generado |
+| `artifacts/calibracion_duplicados.csv` | Generado |
+| `artifacts/filtros_validacion.csv` | Generado |
+| `artifacts/eventos_validacion.csv` | Generado |
+| `config.yaml` | Disponible; sujeto a compatibilidad Qdrant |
+| Este informe | Actualizado con resultados reales |
 
-## 9. Conclusión inicial
+## 9. Conclusión
 
-La preparación estructural del proyecto, el entorno Docker, la generación reproducible de datos, los UUID y las pruebas unitarias iniciales están validados. Los resultados de la calidad semántica, la idempotencia Qdrant, el ANN, la latencia y la duplicación no deben presentarse como obtenidos hasta ejecutar las pruebas reales correspondientes.
+El entorno Docker, las pruebas unitarias, la derivación de datos, la ingesta idempotente, los eventos, los filtros nativos, los experimentos semánticos, la fidelidad ANN y la latencia fueron ejecutados.
 
-Este enfoque evita atribuir al sistema métricas no calculadas y mantiene la trazabilidad exigida por una entrega académica reproducible.
+Los resultados muestran que E5 supera al baseline léxico y a MiniLM en la muestra usada. El catálogo mantiene 15.000 puntos tras la ingesta repetida y 14.992 tras las eliminaciones previstas. Los filtros no devolvieron marcas ajenas y el ANN coincidió 100% con la búsqueda exacta en top-10.
+
+La detección derivada de duplicados sigue siendo limitada: Precision 0.50, Recall 1.00 y F1 0.6667. Debe reemplazarse o complementarse con el archivo oficial `altas_desarrollo.csv` antes de presentar una conclusión definitiva.

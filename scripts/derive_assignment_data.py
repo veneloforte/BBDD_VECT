@@ -11,9 +11,14 @@ def product_uuid(product_id: str) -> str:
     return str(uuid.uuid5(NAMESPACE, str(product_id)))
 
 
-def load_catalog() -> pd.DataFrame:
+def load_catalog(priority_product_ids=None) -> pd.DataFrame:
     products = pd.read_parquet(DATA / "shopping_queries_dataset_products.parquet")
     catalog = products.loc[products["product_locale"].eq("es")].drop_duplicates("product_id").copy()
+    if priority_product_ids:
+        priority = list(dict.fromkeys(priority_product_ids))
+        priority_rows = catalog[catalog["product_id"].isin(priority)].copy()
+        remaining = catalog[~catalog["product_id"].isin(priority)].copy()
+        catalog = pd.concat([priority_rows, remaining], ignore_index=True)
     catalog = catalog.head(15_000).copy()
     catalog["product_id"] = catalog["original_product_id"] = catalog["product_id"]
     catalog["uuid"] = catalog["original_product_id"].map(product_uuid)
@@ -30,10 +35,6 @@ def load_catalog() -> pd.DataFrame:
 
 
 def main() -> None:
-    catalog = load_catalog()
-    catalog.to_csv(DATA / "catalogo_productos.csv.gz", index=False, compression="gzip")
-    catalog.head(1_500).to_csv(DATA / "catalogo_muestra.csv", index=False)
-
     examples = pd.read_parquet(DATA / "shopping_queries_dataset_examples.parquet")
     spanish = examples.loc[examples["product_locale"].eq("es") & examples["large_version"].eq(1)].copy()
 
@@ -44,6 +45,17 @@ def main() -> None:
         if len(selected) == 8:
             break
     development = spanish.loc[spanish["query_id"].isin(selected)].copy()
+
+    unused = spanish.loc[~spanish["query_id"].isin(selected)].copy()
+    evaluation_query_ids = unused.loc[unused["split"].eq("test"), "query_id"].drop_duplicates().head(12).tolist()
+    priority_product_ids = list(dict.fromkeys(
+        development["product_id"].tolist() + unused.loc[unused["query_id"].isin(evaluation_query_ids), "product_id"].tolist()
+    ))
+
+    catalog = load_catalog(priority_product_ids)
+    catalog.to_csv(DATA / "catalogo_productos.csv.gz", index=False, compression="gzip")
+    catalog.head(1_500).to_csv(DATA / "catalogo_muestra.csv", index=False)
+
     development["product_id_original"] = development["product_id"]
     development["product_id"] = development["product_id_original"].map(product_uuid)
     development.to_csv(DATA / "consultas_desarrollo.csv", index=False)
