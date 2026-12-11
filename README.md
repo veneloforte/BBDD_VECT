@@ -85,6 +85,22 @@ pytest -q
 - `artifacts/metricas_desarrollo.json`
 - `config.yaml`
 
+## Directorio de entrega
+
+La carpeta [`entrega/`](entrega/) contiene el paquete listo para presentar y entregar:
+
+- `INFORME_ENTREGA.pdf`: informe académico final en PDF, limitado a 8 páginas.
+- `INFORME_ENTREGA.md`: versión editable del informe.
+- `RESUMEN_EJECUTIVO.md`: resumen breve de objetivos, resultados y conclusiones.
+- `MANIFEST.md`: inventario y descripción de todos los documentos entregados.
+- `ENTREGA_AURUM_MARKET.zip`: archivo comprimido con el paquete completo.
+- `metricas_desarrollo.json` y `experimentos.json`: métricas ESCI, latencia, ANN y comparación de modelos.
+- `resultados_busqueda.csv` y `resultados_duplicados.csv`: resultados de búsqueda y decisiones de duplicado.
+- `calibracion_duplicados.csv`, `filtros_validacion.csv` y `eventos_validacion.csv`: evidencias de calibración, filtros y mutaciones.
+- `config.yaml`, `docker-compose.yml`, `requirements.txt` y `README_REPOSITORIO.md`: configuración reproducible del entorno y resumen del proyecto.
+
+Este directorio no contiene los datos originales, secretos, `qdrant_storage/` ni la guía privada de reproducción.
+
 ## Checklist
 
 - [ ] Ingesta repetida mantiene exactamente 15.000 puntos.
