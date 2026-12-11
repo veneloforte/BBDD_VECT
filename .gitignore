@@ -1,0 +1,11 @@
+data/
+qdrant_storage/
+.env
+GUIA_REPRODUCCION.md
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+artifacts/*.csv
+artifacts/*.json
