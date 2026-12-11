@@ -1,0 +1,414 @@
+{
+  "ingestion": {
+    "first": {
+      "status": "green",
+      "points_count": 15000,
+      "indexed_vectors_count": 0
+    },
+    "second": {
+      "status": "green",
+      "points_count": 15000,
+      "indexed_vectors_count": 0
+    }
+  },
+  "events": {
+    "first_pass_visibility": [
+      {
+        "sequence": 1,
+        "operation": "INSERT",
+        "product_id": "c12ded1e-7797-5d82-8630-77ba4fb25fd9",
+        "retrieved": true
+      },
+      {
+        "sequence": 2,
+        "operation": "INSERT",
+        "product_id": "3976c1ab-99b5-56fc-9f05-90ccaaf07aef",
+        "retrieved": true
+      },
+      {
+        "sequence": 3,
+        "operation": "INSERT",
+        "product_id": "38132699-5c40-50c7-af6c-3a08d832ead0",
+        "retrieved": true
+      },
+      {
+        "sequence": 4,
+        "operation": "INSERT",
+        "product_id": "3cd1b2a0-4975-5dfa-abd4-fac9ad448f8a",
+        "retrieved": true
+      },
+      {
+        "sequence": 5,
+        "operation": "INSERT",
+        "product_id": "88bf2f05-363e-580d-91d2-aa20c6d22e55",
+        "retrieved": true
+      },
+      {
+        "sequence": 6,
+        "operation": "INSERT",
+        "product_id": "0ed6e5d7-600f-523f-8eaf-4218d53ebff6",
+        "retrieved": true
+      },
+      {
+        "sequence": 7,
+        "operation": "INSERT",
+        "product_id": "49bfd47a-f513-527d-afcf-f41dc6f3b29d",
+        "retrieved": true
+      },
+      {
+        "sequence": 8,
+        "operation": "INSERT",
+        "product_id": "129982ef-d97e-57f3-81f8-c3f77a3659ee",
+        "retrieved": true
+      },
+      {
+        "sequence": 9,
+        "operation": "UPDATE",
+        "product_id": "9f1e5be3-1303-5c2c-a99c-7b53d6c9db35",
+        "retrieved": true
+      },
+      {
+        "sequence": 10,
+        "operation": "UPDATE",
+        "product_id": "5e26cef6-298a-5162-8b08-3399f23273f8",
+        "retrieved": true
+      },
+      {
+        "sequence": 11,
+        "operation": "UPDATE",
+        "product_id": "58c0f727-f0b9-5166-bee6-3610908bd09c",
+        "retrieved": true
+      },
+      {
+        "sequence": 12,
+        "operation": "UPDATE",
+        "product_id": "1d4b143e-f0e5-51d5-b151-c4ccc809f7c2",
+        "retrieved": true
+      },
+      {
+        "sequence": 13,
+        "operation": "UPDATE",
+        "product_id": "136f7caa-c139-590e-b916-b5807fceec44",
+        "retrieved": true
+      },
+      {
+        "sequence": 14,
+        "operation": "UPDATE",
+        "product_id": "8e5f44cf-bf76-5101-96d9-675eeb213cdd",
+        "retrieved": true
+      },
+      {
+        "sequence": 15,
+        "operation": "UPDATE",
+        "product_id": "6feed817-673c-5921-8c3b-890483f4f62d",
+        "retrieved": true
+      },
+      {
+        "sequence": 16,
+        "operation": "UPDATE",
+        "product_id": "57a0bfbf-2bf9-550a-9e54-dde5c142d393",
+        "retrieved": true
+      },
+      {
+        "sequence": 17,
+        "operation": "DELETE",
+        "product_id": "60829d8b-78e6-5269-a4db-8d78e25c0fc4",
+        "retrieved": false
+      },
+      {
+        "sequence": 18,
+        "operation": "DELETE",
+        "product_id": "0088786e-fab4-543f-b770-614837615e58",
+        "retrieved": false
+      },
+      {
+        "sequence": 19,
+        "operation": "DELETE",
+        "product_id": "eed141f3-78a1-5b21-b4c4-651970660eed",
+        "retrieved": false
+      },
+      {
+        "sequence": 20,
+        "operation": "DELETE",
+        "product_id": "702a2020-3a98-5f0e-937b-15d60bcf7d5d",
+        "retrieved": false
+      },
+      {
+        "sequence": 21,
+        "operation": "DELETE",
+        "product_id": "ae6ff636-a307-52dd-8028-cc40830535ec",
+        "retrieved": false
+      },
+      {
+        "sequence": 22,
+        "operation": "DELETE",
+        "product_id": "126dc52c-bc7f-593b-ba5a-b212237b760d",
+        "retrieved": false
+      },
+      {
+        "sequence": 23,
+        "operation": "DELETE",
+        "product_id": "09f4cd95-3e17-50eb-947b-f75158219540",
+        "retrieved": false
+      },
+      {
+        "sequence": 24,
+        "operation": "DELETE",
+        "product_id": "10dd42f9-e6b6-56d1-8a27-5162c6001261",
+        "retrieved": false
+      }
+    ],
+    "second_pass_visibility": [
+      {
+        "sequence": 1,
+        "operation": "INSERT",
+        "product_id": "c12ded1e-7797-5d82-8630-77ba4fb25fd9",
+        "retrieved": true
+      },
+      {
+        "sequence": 2,
+        "operation": "INSERT",
+        "product_id": "3976c1ab-99b5-56fc-9f05-90ccaaf07aef",
+        "retrieved": true
+      },
+      {
+        "sequence": 3,
+        "operation": "INSERT",
+        "product_id": "38132699-5c40-50c7-af6c-3a08d832ead0",
+        "retrieved": true
+      },
+      {
+        "sequence": 4,
+        "operation": "INSERT",
+        "product_id": "3cd1b2a0-4975-5dfa-abd4-fac9ad448f8a",
+        "retrieved": true
+      },
+      {
+        "sequence": 5,
+        "operation": "INSERT",
+        "product_id": "88bf2f05-363e-580d-91d2-aa20c6d22e55",
+        "retrieved": true
+      },
+      {
+        "sequence": 6,
+        "operation": "INSERT",
+        "product_id": "0ed6e5d7-600f-523f-8eaf-4218d53ebff6",
+        "retrieved": true
+      },
+      {
+        "sequence": 7,
+        "operation": "INSERT",
+        "product_id": "49bfd47a-f513-527d-afcf-f41dc6f3b29d",
+        "retrieved": true
+      },
+      {
+        "sequence": 8,
+        "operation": "INSERT",
+        "product_id": "129982ef-d97e-57f3-81f8-c3f77a3659ee",
+        "retrieved": true
+      },
+      {
+        "sequence": 9,
+        "operation": "UPDATE",
+        "product_id": "9f1e5be3-1303-5c2c-a99c-7b53d6c9db35",
+        "retrieved": true
+      },
+      {
+        "sequence": 10,
+        "operation": "UPDATE",
+        "product_id": "5e26cef6-298a-5162-8b08-3399f23273f8",
+        "retrieved": true
+      },
+      {
+        "sequence": 11,
+        "operation": "UPDATE",
+        "product_id": "58c0f727-f0b9-5166-bee6-3610908bd09c",
+        "retrieved": true
+      },
+      {
+        "sequence": 12,
+        "operation": "UPDATE",
+        "product_id": "1d4b143e-f0e5-51d5-b151-c4ccc809f7c2",
+        "retrieved": true
+      },
+      {
+        "sequence": 13,
+        "operation": "UPDATE",
+        "product_id": "136f7caa-c139-590e-b916-b5807fceec44",
+        "retrieved": true
+      },
+      {
+        "sequence": 14,
+        "operation": "UPDATE",
+        "product_id": "8e5f44cf-bf76-5101-96d9-675eeb213cdd",
+        "retrieved": true
+      },
+      {
+        "sequence": 15,
+        "operation": "UPDATE",
+        "product_id": "6feed817-673c-5921-8c3b-890483f4f62d",
+        "retrieved": true
+      },
+      {
+        "sequence": 16,
+        "operation": "UPDATE",
+        "product_id": "57a0bfbf-2bf9-550a-9e54-dde5c142d393",
+        "retrieved": true
+      },
+      {
+        "sequence": 17,
+        "operation": "DELETE",
+        "product_id": "60829d8b-78e6-5269-a4db-8d78e25c0fc4",
+        "retrieved": false
+      },
+      {
+        "sequence": 18,
+        "operation": "DELETE",
+        "product_id": "0088786e-fab4-543f-b770-614837615e58",
+        "retrieved": false
+      },
+      {
+        "sequence": 19,
+        "operation": "DELETE",
+        "product_id": "eed141f3-78a1-5b21-b4c4-651970660eed",
+        "retrieved": false
+      },
+      {
+        "sequence": 20,
+        "operation": "DELETE",
+        "product_id": "702a2020-3a98-5f0e-937b-15d60bcf7d5d",
+        "retrieved": false
+      },
+      {
+        "sequence": 21,
+        "operation": "DELETE",
+        "product_id": "ae6ff636-a307-52dd-8028-cc40830535ec",
+        "retrieved": false
+      },
+      {
+        "sequence": 22,
+        "operation": "DELETE",
+        "product_id": "126dc52c-bc7f-593b-ba5a-b212237b760d",
+        "retrieved": false
+      },
+      {
+        "sequence": 23,
+        "operation": "DELETE",
+        "product_id": "09f4cd95-3e17-50eb-947b-f75158219540",
+        "retrieved": false
+      },
+      {
+        "sequence": 24,
+        "operation": "DELETE",
+        "product_id": "10dd42f9-e6b6-56d1-8a27-5162c6001261",
+        "retrieved": false
+      }
+    ],
+    "count_first": {
+      "status": "green",
+      "points_count": 14992,
+      "indexed_vectors_count": 0
+    },
+    "count_second": {
+      "status": "green",
+      "points_count": 14992,
+      "indexed_vectors_count": 0
+    }
+  },
+  "filters": [
+    {
+      "query": "!solid camiseta sin manga",
+      "brand_norm": "solgar",
+      "rows": 9,
+      "foreign_brand_rows": 0
+    },
+    {
+      "query": "!solid camiseta sin manga",
+      "brand_norm": "biotechusa",
+      "rows": 1,
+      "foreign_brand_rows": 0
+    },
+    {
+      "query": "!solid camiseta sin manga",
+      "brand_norm": "redoxon",
+      "rows": 1,
+      "foreign_brand_rows": 0
+    },
+    {
+      "query": "!solid camiseta sin manga",
+      "brand_norm": "altrient",
+      "rows": 1,
+      "foreign_brand_rows": 0
+    }
+  ],
+  "metrics": {
+    "ndcg_at_10": 0.40158132978111183,
+    "recall_at_10": 0.13534724234521395,
+    "mrr_at_10": 0.5625,
+    "queries": [
+      {
+        "query_id": "3",
+        "ndcg_at_10": 0.1388624438735545,
+        "recall_at_10": 0.029411764705882353,
+        "mrr_at_10": 0.5
+      },
+      {
+        "query_id": "4",
+        "ndcg_at_10": 0.96331803895032,
+        "recall_at_10": 0.25,
+        "mrr_at_10": 1.0
+      },
+      {
+        "query_id": "31",
+        "ndcg_at_10": 1.0,
+        "recall_at_10": 0.25,
+        "mrr_at_10": 1.0
+      },
+      {
+        "query_id": "110",
+        "ndcg_at_10": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0
+      },
+      {
+        "query_id": "130",
+        "ndcg_at_10": 0.43873007129689773,
+        "recall_at_10": 0.2857142857142857,
+        "mrr_at_10": 1.0
+      },
+      {
+        "query_id": "155",
+        "ndcg_at_10": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0
+      },
+      {
+        "query_id": "168",
+        "ndcg_at_10": 0.2240055615151755,
+        "recall_at_10": 0.09523809523809523,
+        "mrr_at_10": 0.5
+      },
+      {
+        "query_id": "169",
+        "ndcg_at_10": 0.4477345226129469,
+        "recall_at_10": 0.1724137931034483,
+        "mrr_at_10": 0.5
+      }
+    ]
+  },
+  "ann_fidelity_top10_mean": 1.0,
+  "latency_ms": {
+    "p50": 33.73939999437425,
+    "p95": 53.313804998470005
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel"
+  },
+  "duplicate_threshold": {
+    "threshold": 0.75,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666
+  }
+}

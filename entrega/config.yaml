@@ -1,0 +1,11 @@
+model:
+  name: paraphrase-multilingual-MiniLM-L12-v2
+  type: symmetric
+graph:
+  m: 16
+  ef_construct: 100
+  hnsw_ef: 64
+search:
+  top_k: 10
+duplicate_threshold: 0.85
+batch_size: 256
